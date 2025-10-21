@@ -358,9 +358,10 @@ const filters = ref({
 const loading = computed(() => expensesStore.loading);
 const error = computed(() => expensesStore.error);
 const expenses = computed(() => expensesStore.expenses || []);
+const safeExpenses = computed(() => expenses.value || []);
 
 const filteredExpenses = computed(() => {
-  let filtered = [...(expensesStore.expenses || [])];
+  let filtered = [...safeExpenses.value];
 
   // Apply search filter
   if (filters.value.search) {

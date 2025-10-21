@@ -12,14 +12,17 @@ export const useExpensesStore = defineStore('expenses', () => {
   const error = ref<string | null>(null);
   const summary = ref<any>(null);
 
+  // Ensure expenses is always an array
+  const safeExpenses = computed(() => expenses.value || []);
+
   // Actions
   const fetchExpenses = async () => {
     loading.value = true;
     error.value = null;
 
     try {
-      const response = await $fetch('/api/expenses') as { data: { expenses: Expense[] } };
-      expenses.value = response.data.expenses;
+      const response = await $fetch('/api/expenses') as { data: Expense[] };
+      expenses.value = response.data;
     } catch (err: unknown) {
       const apiError = err as ApiError;
       const errorMessage = apiError.data?.error?.message || apiError.message || 'Failed to fetch expenses';
@@ -59,7 +62,7 @@ export const useExpensesStore = defineStore('expenses', () => {
 
     try {
       const response = await $fetch(`/api/expenses/${id}`, {
-        method: 'PUT',
+        method: 'PUT' as any,
         body: expenseData,
       }) as { data: Expense };
 
@@ -86,7 +89,7 @@ export const useExpensesStore = defineStore('expenses', () => {
 
     try {
       await $fetch(`/api/expenses/${id}`, {
-        method: 'DELETE',
+        method: 'DELETE' as any,
       }) as { success: boolean };
 
       expenses.value = expenses.value.filter(expense => expense.id !== id);
