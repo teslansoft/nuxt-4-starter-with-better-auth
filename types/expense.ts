@@ -29,7 +29,7 @@ export interface Expense {
   frequency: ExpenseFrequency;
   priority: ExpensePriority;
   provider?: string;
-  nextDueDate?: Date;
+  nextDueDate?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -41,7 +41,7 @@ export interface CreateExpenseInput {
   frequency: ExpenseFrequency;
   priority: ExpensePriority;
   provider?: string;
-  nextDueDate?: Date;
+  nextDueDate?: string;
 }
 
 export interface UpdateExpenseInput {
@@ -51,7 +51,7 @@ export interface UpdateExpenseInput {
   frequency?: ExpenseFrequency;
   priority?: ExpensePriority;
   provider?: string;
-  nextDueDate?: Date;
+  nextDueDate?: string;
 }
 
 // Expense Summary type

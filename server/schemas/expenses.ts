@@ -31,7 +31,7 @@ export const createExpenseSchema = z.object({
     .optional(),
 
   nextDueDate: z.string()
-    .datetime('Invalid date format')
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date format. Expected format: YYYY-MM-DD')
     .optional(),
 });
 
@@ -58,7 +58,7 @@ export const updateExpenseSchema = z.object({
     .optional(),
 
   nextDueDate: z.string()
-    .datetime('Invalid date format')
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date format. Expected format: YYYY-MM-DD')
     .optional(),
 });
 

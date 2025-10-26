@@ -228,7 +228,7 @@ watch(() => props.expense, (newExpense) => {
       frequency: newExpense.frequency,
       priority: newExpense.priority,
       provider: newExpense.provider || '',
-      nextDueDate: newExpense.nextDueDate ? newExpense.nextDueDate.split('T')[0] : '',
+      nextDueDate: newExpense.nextDueDate || '',
     };
   }
 }, { immediate: true });
@@ -312,7 +312,7 @@ const handleSubmit = async () => {
       frequency: formData.value.frequency as ExpenseFrequency,
       priority: formData.value.priority as ExpensePriority,
       provider: formData.value.provider || undefined,
-      nextDueDate: formData.value.nextDueDate ? new Date(formData.value.nextDueDate).toISOString() : undefined,
+      nextDueDate: formData.value.nextDueDate || undefined,
     };
 
     await expensesStore.updateExpense(props.expense.id, data);

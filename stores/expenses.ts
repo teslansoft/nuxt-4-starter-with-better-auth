@@ -21,7 +21,7 @@ export const useExpensesStore = defineStore('expenses', () => {
     error.value = null;
 
     try {
-      const response = await $fetch('/api/expenses') as { data: Expense[] };
+      const response = await $fetch('/api/expenses', {method:'GET'}) as { data: Expense[] };
       expenses.value = response.data;
     } catch (err: unknown) {
       const apiError = err as ApiError;
@@ -156,10 +156,12 @@ export const useExpensesStore = defineStore('expenses', () => {
 
   const monthlyTotal = computed(() => {
     // Use domain function for calculation
-    const expenseData = expenses.value.map(expense => ({
-      amount: parseFloat(expense.amount.toString()),
-      frequency: Object.values(ExpenseFrequency).indexOf(expense.frequency)
-    }));
+    const expenseData = expenses.value
+      .filter(expense => expense.amount != null) // Filter out expenses with null/undefined amounts
+      .map(expense => ({
+        amount: parseFloat(expense.amount.toString()),
+        frequency: Object.values(ExpenseFrequency).indexOf(expense.frequency)
+      }));
     return calculateTotalMonthlyExpenses(expenseData);
   });
 
@@ -177,6 +179,9 @@ export const useExpensesStore = defineStore('expenses', () => {
 
   // Utility function to calculate monthly amount for a single expense
   const getMonthlyAmount = (expense: Expense): number => {
+    if (expense.amount == null) {
+      return 0;
+    }
     const amount = parseFloat(expense.amount.toString());
     switch (expense.frequency) {
       case ExpenseFrequency.WEEKLY:

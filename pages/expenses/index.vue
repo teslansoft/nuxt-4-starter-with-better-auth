@@ -389,10 +389,10 @@ const filteredExpenses = computed(() => {
 
   // Apply amount range filter
   if (filters.value.amountMin !== null) {
-    filtered = filtered.filter(expense => expense.amount >= filters.value.amountMin!);
+    filtered = filtered.filter(expense => expense.amount != null && expense.amount >= filters.value.amountMin!);
   }
   if (filters.value.amountMax !== null) {
-    filtered = filtered.filter(expense => expense.amount <= filters.value.amountMax!);
+    filtered = filtered.filter(expense => expense.amount != null && expense.amount <= filters.value.amountMax!);
   }
 
   // Apply sorting
